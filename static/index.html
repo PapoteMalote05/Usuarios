@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles.css" type="text/css">
+    <title>Usuarios</title>
+</head>
+
+<body>
+    <h1>Ingresa sesión</h1>
+    <br>
+    <input type="text" id="nombreID" name="nombreName">
+    <br>
+    <input type="password" id="passwordID" name="passwordName">
+    <br>
+    <input type="button" onclick="registrarse()" value="REGISTRARSE">
+    <input type="button" onclick="iniciarS()" value="INICIAR SESION">
+    <input type="button" onclick="mostrar()" value="MOSTRAR">
+    <textarea name="usuarios" rows="40" cols="40" id="usuariosA"></textarea>
+    <br>
+
+    <script>
+
+        async function registrarse() {
+            var nombre = document.getElementById("nombreID").value;
+            var password = document.getElementById("passwordID").value;
+
+            const response = await fetch('http://localhost:8080/api/usuarios/registrar', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    nombre: nombre,
+                    contrasena: password
+                })
+            });
+
+            const data = await response.text();
+            alert("Respuesta del servidor: " + data);
+        }
+
+        async function iniciarS() {
+            var nombre = document.getElementById("nombreID").value;
+            var password = document.getElementById("passwordID").value;
+
+            const response = await fetch('http://localhost:8080/api/usuarios/login', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    nombre: nombre,
+                    contrasena: password
+                })
+            });
+
+            const data = await response.text();
+            alert("Respuesta del servidor: " + data);
+        }
+
+        async function mostrar() {
+            const response = await fetch('http://localhost:8080/api/usuarios/listar', {
+                method: 'GET',
+            });
+
+            const data = await response.json();
+            document.getElementById("usuariosA").value = JSON.stringify(data, null, 2);
+        }
+    </script>
+</body>
+
+</html>
